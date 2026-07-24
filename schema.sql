@@ -57,6 +57,24 @@ CREATE TABLE parceiros (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- -------------------------------------------------------------
+-- TABELA: alunos (LAB Visil — banco de talentos)
+-- -------------------------------------------------------------
+-- cursos: JSON (array de strings) com os cursos marcados no
+-- checklist de cadastro, armazenado como texto.
+-- -------------------------------------------------------------
+CREATE TABLE alunos (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  nome          VARCHAR(255) NOT NULL,
+  cursos        LONGTEXT NOT NULL,
+  medalha       VARCHAR(50) NOT NULL,
+  imagem_base64 LONGTEXT NULL,
+  criado_em     DATETIME DEFAULT CURRENT_TIMESTAMP,
+  atualizado_em DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_medalha (medalha),
+  INDEX idx_nome (nome)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- -------------------------------------------------------------
 -- TABELA: curriculos
 -- -------------------------------------------------------------
 -- dados_json: JSON com todos os campos do formulário

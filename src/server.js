@@ -12,6 +12,7 @@ const { testarConexao } = require('./db');
 const produtosRoutes = require('./routes/produtos');
 const parceirosRoutes = require('./routes/parceiros');
 const curriculosRoutes = require('./routes/curriculos');
+const alunosRoutes = require('./routes/alunos');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -44,7 +45,8 @@ app.get('/', (req, res) => {
     endpoints: {
       produtos:   '/produtos',
       parceiros:  '/parceiros',
-      curriculos: '/curriculos'
+      curriculos: '/curriculos',
+      alunos:     '/alunos'
     }
   });
 });
@@ -57,6 +59,7 @@ app.get('/health', (req, res) => res.json({ ok: true, ts: Date.now() }));
 app.use('/produtos',   produtosRoutes);
 app.use('/parceiros',  parceirosRoutes);
 app.use('/curriculos', curriculosRoutes);
+app.use('/alunos',     alunosRoutes);
 
 // ----------------------------------------------------------
 // 404
